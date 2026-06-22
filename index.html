@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MVP - Ata de Ponderações e Arquitetura Inicial</title>
+<style>
+body{
+    font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    margin:0;
+    background:#f5f7fb;
+    color:#1f2937;
+    line-height:1.6;
+}
+header{
+    background:linear-gradient(135deg,#1e3a8a,#0f172a);
+    color:white;
+    padding:56px 32px;
+}
+main{
+    max-width:1000px;
+    margin:auto;
+    padding:32px;
+}
+.card{
+    background:white;
+    border-radius:18px;
+    padding:28px;
+    margin-bottom:24px;
+    box-shadow:0 6px 18px rgba(0,0,0,.08);
+}
+h1,h2,h3{margin-top:0}
+code{
+    background:#eef2ff;
+    padding:2px 6px;
+    border-radius:6px;
+}
+pre{
+    background:#0f172a;
+    color:#e5e7eb;
+    padding:18px;
+    border-radius:14px;
+    overflow:auto;
+}
+ul{padding-left:22px}
+.footer{
+    text-align:center;
+    color:#64748b;
+    margin-top:40px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>MVP</h1>
+    <p>Ata de ponderações e arquitetura inicial do projeto de assistente pessoal via WhatsApp utilizando um LLM hospedado em nuvem.</p>
+</header>
+
+<main>
+
+<section class="card">
+<h2>Objetivo</h2>
+<p>Construir um assistente conversacional acessível via WhatsApp, utilizando um modelo de linguagem hospedado em nuvem, priorizando:</p>
+<ul>
+<li>Privacidade;</li>
+<li>Personalização individual;</li>
+<li>Escalabilidade;</li>
+<li>Baixo custo operacional inicial;</li>
+<li>Evolução contínua baseada nas interações de cada usuário.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Ponderações Realizadas</h2>
+
+<h3>Modelo Base</h3>
+<ul>
+<li>Candidato inicial: <strong>Qwen3 8B quantizado (Q4)</strong>.</li>
+<li>Bom equilíbrio entre qualidade, custo e requisitos computacionais.</li>
+</ul>
+
+<h3>Hospedagem</h3>
+<ul>
+<li>Servidor em nuvem com GPU ou CPU robusta.</li>
+<li>Escalonamento gradual conforme aumento de usuários simultâneos.</li>
+</ul>
+
+<h3>Personalização</h3>
+<ul>
+<li>Não criar uma cópia física do modelo para cada usuário.</li>
+<li>Utilizar um único modelo compartilhado.</li>
+<li>Cada usuário possui seu próprio estado lógico.</li>
+</ul>
+
+<h3>Estado Individual</h3>
+<ul>
+<li>Memória permanente;</li>
+<li>Preferências;</li>
+<li>Histórico;</li>
+<li>Documentos próprios;</li>
+<li>Configurações;</li>
+<li>Banco vetorial de conhecimento pessoal.</li>
+</ul>
+
+<h3>Evolução do Usuário</h3>
+<p>A sensação de evolução individual será produzida pela atualização contínua das memórias e preferências de cada usuário, sem necessidade de alterar os pesos do modelo.</p>
+</section>
+
+<section class="card">
+<h2>Arquitetura Conceitual do MVP</h2>
+
+<pre>
+Usuário (WhatsApp)
+          ↓
+WhatsApp Business API
+          ↓
+API Gateway
+          ↓
+Gerenciador de Sessões
+          ↓
+Qwen3 8B (Instância Compartilhada)
+          ↓
+Gerenciador de Memória
+          ├── Usuário A
+          ├── Usuário B
+          ├── Usuário C
+          └── ...
+</pre>
+
+<p>Cada usuário possui uma "mente" própria construída sobre um mesmo "cérebro" compartilhado.</p>
+</section>
+
+<section class="card">
+<h2>Estrutura de Dados por Usuário</h2>
+
+<pre>
+usuario/
+├── perfil.json
+├── preferencias.json
+├── memoria_permanente.db
+├── memoria_episodica.db
+├── vetores.faiss
+├── configuracoes.yaml
+└── documentos/
+</pre>
+
+</section>
+
+<section class="card">
+<h2>Princípios do MVP</h2>
+<ul>
+<li>Privacidade por isolamento lógico de dados.</li>
+<li>Personalização contínua.</li>
+<li>Custo operacional reduzido.</li>
+<li>Escalabilidade para milhares de usuários cadastrados.</li>
+<li>Possibilidade futura de LoRAs individuais ou fine-tuning especializado.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Pontos para Refinamento Futuro</h2>
+<ol>
+<li>Estratégia de memória de curto e longo prazo.</li>
+<li>Critérios de retenção e esquecimento.</li>
+<li>Arquitetura do banco vetorial.</li>
+<li>Políticas de privacidade e criptografia.</li>
+<li>Mecanismos de sincronização e backup.</li>
+<li>Medição de tokens, concorrência e custos.</li>
+<li>Possibilidade de agentes e ferramentas externas.</li>
+</ol>
+</section>
+
+<div class="footer">
+Projeto: MVP • Registro inicial de arquitetura e decisões • Versão 0.1
+</div>
+
+</main>
+</body>
+</html>
